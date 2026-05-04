@@ -1,0 +1,543 @@
+/* =========================
+   1. RESET & VARIABLES
+   ========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --main-color: #38bdf8;
+    --text-color: #ffffff;
+    --bg-dark: #020617;
+    --bg-light: #0f172a;
+}
+
+/* =========================
+   2. GLOBAL LAYOUT
+   ========================= */
+body {
+    background: radial-gradient(circle at top, var(--bg-light), var(--bg-dark));
+    color: var(--text-color);
+    line-height: 1.6;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+section {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 20px;
+    flex: 1;
+}
+
+/* =========================
+   3. NAVBAR
+   ========================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 20px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+/* Logo */
+.logo {
+    font-size: 18px;
+    color: var(--main-color);
+    letter-spacing: 2px;
+}
+
+/* Nav Links */
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--main-color);
+}
+
+/* Underline animation */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background: var(--main-color);
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Hamburger */
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--main-color);
+}
+
+/* =========================
+   4. HERO SECTION
+   ========================= */
+.hero-main {
+    width: 100%;
+    max-width: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 100vh;
+    padding: 80px 8%;
+    gap: 60px;
+}
+
+/* Left */
+.hero-left {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-left h1 {
+    font-size: 64px;
+    line-height: 1.1;
+}
+
+.hello {
+    color: var(--main-color);
+}
+
+.name {
+    color: #22ff88;
+    text-shadow: 0 0 15px #22ff88;
+}
+
+.hero-desc {
+    margin-top: 20px;
+    max-width: 400px;
+    color: #cbd5f5;
+}
+
+/* Right */
+.hero-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.image-glow {
+    padding: 6px;
+    border-radius: 20px;
+    background: linear-gradient(45deg, #38bdf8, #0ea5e9, #38bdf8);
+}
+
+.image-glow img {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+/* =========================
+   5. TYPING ANIMATION
+   ========================= */
+.text-animation {
+    font-size: 42px;
+    font-weight: 600;
+    min-width: 280px;
+    margin: 10px 0;
+}
+
+.text-animation span {
+    position: relative;
+}
+
+.text-animation span::before {
+    content: "2nd Year IT Student";
+    color: var(--main-color);
+    animation: words 20s infinite;
+}
+
+.text-animation span::after {
+    content: "";
+    position: absolute;
+    right: -8px;
+    width: calc(100% + 8px);
+    height: 100%;
+    background-color: var(--bg-dark);
+    border-left: 3px solid var(--main-color);
+
+    animation: cursor 0.6s infinite, typing 20s steps(14) infinite;
+}
+
+/* Animations */
+@keyframes cursor {
+    0% { border-left-color: var(--main-color); }
+    100% { border-left-color: transparent; }
+}
+
+@keyframes words {
+    0%,20% { content: "2nd Year"; }
+    21%,40% { content: "IT Student"; }
+    41%,60% { content: "Web Developer"; }
+    61%,80% { content: "Gamer"; }
+    81%,100% { content: "Small Streamer"; }
+}
+
+@keyframes typing {
+    0%,10%,30%,50%,70%,90% { width: 0; }
+    5%,20%,40%,60%,80%,100% { width: calc(100% + 8px); }
+}
+
+/* =========================
+   6. CARDS
+   ========================= */
+.card {
+    background: black;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+/* =========================
+   7. GALLERY
+   ========================= */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+   8. DIARY
+   ========================= */
+.diary-entry {
+    border-left: 5px solid var(--main-color);
+    padding-left: 15px;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.diary-entry:hover {
+    transform: translateY(-5px);
+}
+
+/* =========================
+   9. CONTACT
+   ========================= */
+.contact-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 40px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.contact-page .card {
+    width: 100%;
+    max-width: 700px;
+    padding: 25px;
+}
+
+/* Forms */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form input,
+form textarea {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+form button {
+    background: var(--main-color);
+    border: none;
+    padding: 10px;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #0ea5e9;
+}
+
+/* =========================
+   10. SKILLS
+   ========================= */
+.skills {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.skill {
+    margin-bottom: 4px;
+}
+
+.skill p {
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.bar {
+    width: 100%;
+    height: 8px;
+    background: #2a2a2a;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.level {
+    height: 100%;
+    background: #38bdf8;
+    border-radius: 5px;
+    transition: 1s ease;
+}
+
+/* =========================
+   11. PROFILE (ABOUT)
+   ========================= */
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.profile-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* =========================
+   12. FEATURES (HOME)
+   ========================= */
+.home-features {
+    display: flex;
+    max-width: 900px;
+    margin: 60px auto;
+
+    border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.feature-card {
+    flex: 1;
+    padding: 30px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.02);
+    transition: 0.4s;
+
+    text-decoration: none;
+    color: inherit;
+}
+
+.feature-card:not(:last-child) {
+    border-right: 1px solid rgba(56,189,248,0.2);
+}
+
+.feature-card:hover {
+    background: rgba(56,189,248,0.08);
+    transform: translateY(-5px);
+}
+
+/* =========================
+   13. SOCIAL BUTTONS
+   ========================= */
+.socials {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.socials a {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    border: 2px solid #38bdf8;
+
+    color: #38bdf8;
+    font-size: 20px;
+
+    transition: 0.3s ease;
+}
+
+.socials a:hover {
+    background: #38bdf8;
+    color: #020617;
+
+    transform: translateY(-6px) scale(1.15);
+
+    box-shadow:
+        0 0 10px #38bdf8,
+        0 0 25px #38bdf8,
+        0 0 50px #38bdf8;
+}
+
+.socials a:active {
+    transform: scale(0.95);
+}
+
+/* =========================
+   14. FOOTER
+   ========================= */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #1e293b;
+    margin-top: 30px;
+}
+
+/* =========================
+   15. ANIMATIONS
+   ========================= */
+.fade {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.6s;
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   16. RESPONSIVE
+   ========================= */
+@media (max-width:768px){
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 100%;
+        background: var(--bg-dark);
+
+        flex-direction: column;
+        align-items: center;
+
+        max-height: 0;
+        overflow: hidden;
+        transition: 0.4s;
+    }
+
+    .nav-links.active {
+        max-height: 100vh;
+        padding: 15px 0;
+    }
+
+    .nav-links a {
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+    }
+
+    .hero-main {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .hero-left h1 {
+        font-size: 36px;
+    }
+
+    .hero-right {
+        justify-content: center;
+    }
+
+    .image-glow img {
+        max-width: 250px;
+    }
+
+    .socials {
+        justify-content: center;
+    }
+
+    .socials a {
+        width: 45px;
+        height: 45px;
+        font-size: 16px;
+    }
+
+    .home-features {
+        flex-direction: column;
+        max-width: 90%;
+    }
+
+    .feature-card:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid rgba(56,189,248,0.2);
+    }
+}
+
+/* Desktop tuning */
+@media (min-width:1025px){
+    .hero-main {
+        padding: 80px 10%;
+    }
+
+    .hero-left h1 {
+        font-size: 64px;
+    }
+}
